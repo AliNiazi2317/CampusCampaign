@@ -1,34 +1,6 @@
-import "./App.css";
 
-const announcements = [
-  {
-    category: "ACADEMIC",
-    date: "27 Oct 2026",
-    title: "Fall Semester Registration",
-    description:
-      "Registration for Fall 2026 is now open. Check your student portal for complete schedule and guidelines.",
-    image:
-      "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=420&q=85",
-  },
-  {
-    category: "STUDENT AFFAIRS",
-    date: "26 Oct 2026",
-    title: "Student Society Membership",
-    description:
-      "Join student societies and become part of a vibrant campus community. Explore your interests and meet new people.",
-    image:
-      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=420&q=85",
-  },
-  {
-    category: "WORKSHOP",
-    date: "25 Oct 2026",
-    title: "Technology Workshop Series",
-    description:
-      "Register for upcoming technology workshops and enhance your skills with industry experts.",
-    image:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=420&q=85",
-  },
-];
+import "./App.css";
+import AnnouncementPanel from "./components/AnnouncementPanel";
 
 const events = [
   {
@@ -155,10 +127,7 @@ function App() {
         </div>
 
         <div className="sidebar-promo">
-          <img
-            src="/kamra-campus1.jpg"
-            alt="University campus building"
-          />
+          <img src="/kamra-campus1.jpg" alt="University campus building" />
           <div className="promo-shade" />
           <div className="promo-content">
             <h3>
@@ -277,42 +246,7 @@ function App() {
         </section>
 
         <section className="content-grid">
-          <div className="panel announcements-panel">
-            <div className="panel-heading">
-              <SectionHeading
-                icon="♧"
-                title="Latest Announcements"
-                subtitle="Stay informed with important university updates"
-              />
-              <span className="view-all">View All →</span>
-            </div>
-
-            <div className="announcement-list">
-              {announcements.map((item) => (
-                <article className="announcement-row" key={item.title}>
-                  <img src={item.image} alt="" />
-
-                  <div className="announcement-body">
-                    <span
-                      className={`tag ${
-                        item.category === "WORKSHOP"
-                          ? "tag-orange"
-                          : item.category === "STUDENT AFFAIRS"
-                            ? "tag-purple"
-                            : ""
-                      }`}
-                    >
-                      {item.category}
-                    </span>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-
-                  <time>{item.date}</time>
-                </article>
-              ))}
-            </div>
-          </div>
+          <AnnouncementPanel />
 
           <div className="panel events-panel">
             <div className="panel-heading">
@@ -388,10 +322,7 @@ function App() {
           </div>
 
           <div className="quote-card">
-            <img
-              src="/kamra-campus2.jpg"
-              alt="Campus landscape"
-            />
+            <img src="/kamra-campus2.jpg" alt="Campus landscape" />
             <div className="quote-overlay" />
             <blockquote>
               “A University for
